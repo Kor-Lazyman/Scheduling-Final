@@ -1,0 +1,133 @@
+{
+  "schema_version": "4.0",
+  "validator_version": "1.0.2",
+  "status": "PASS",
+  "input": {
+    "directory": "C:\\Users\\lazzyman\\Desktop\\REAL_FINAL_CLEAN\\requested_trajectories\\case_05",
+    "trajectory_rows": 408325,
+    "target_watertight": true
+  },
+  "schedule": {
+    "makespan_s": 75706.802963,
+    "robot_completion_s": {
+      "1": 75706.802963,
+      "2": 75706.777741,
+      "3": 75706.779683
+    },
+    "workload_imbalance_s": 0.025221999996574596,
+    "normalized_imbalance": 3.3315367984699186e-07
+  },
+  "reach": {
+    "distance_basis": "XY",
+    "passed": true,
+    "robots": [
+      {
+        "robot_id": 1,
+        "passed": true,
+        "xy_reach_radius_mm": 1500.0,
+        "maximum_xy_distance_mm": 1296.425490010825,
+        "minimum_xy_margin_mm": 203.5745099891751,
+        "xy_utilization_ratio": 0.8642836600072166,
+        "xy_violation_point_count": 0,
+        "first_xy_violation_s": null,
+        "last_xy_violation_s": null
+      },
+      {
+        "robot_id": 2,
+        "passed": true,
+        "xy_reach_radius_mm": 1500.0,
+        "maximum_xy_distance_mm": 1295.1081013408009,
+        "minimum_xy_margin_mm": 204.89189865919911,
+        "xy_utilization_ratio": 0.8634054008938673,
+        "xy_violation_point_count": 0,
+        "first_xy_violation_s": null,
+        "last_xy_violation_s": null
+      },
+      {
+        "robot_id": 3,
+        "passed": true,
+        "xy_reach_radius_mm": 1500.0,
+        "maximum_xy_distance_mm": 1297.005236369042,
+        "minimum_xy_margin_mm": 202.994763630958,
+        "xy_utilization_ratio": 0.8646701575793613,
+        "xy_violation_point_count": 0,
+        "first_xy_violation_s": null,
+        "last_xy_violation_s": null
+      }
+    ]
+  },
+  "collision": {
+    "passed": true,
+    "collision_event_count": 0,
+    "arm_envelope": {
+      "enabled": true,
+      "passed": true,
+      "event_count": 0,
+      "minimum_safety_margin_mm": 119.38325572826261,
+      "centerline_distance_at_worst_mm": 369.3832557282626,
+      "required_distance_at_worst_mm": 250.0,
+      "capsule_surface_clearance_at_worst_mm": 169.3832557282626,
+      "pair": [
+        1,
+        2
+      ],
+      "time_s": 37768.522356,
+      "closest_points_xy_mm": [
+        [
+          -222.68707275390625,
+          17.93566131591797
+        ],
+        [
+          98.37330627441406,
+          200.59442138671875
+        ]
+      ],
+      "tcp_positions_xy_mm": [
+        [
+          -222.68707275390625,
+          17.93566131591797
+        ],
+        [
+          98.37330627441406,
+          200.59442138671875
+        ],
+        [
+          124.49002838134766,
+          -185.5433807373047
+        ]
+      ]
+    },
+    "tcp_radius": {
+      "enabled": true,
+      "passed": true,
+      "event_count": 0,
+      "minimum_distance_mm": 369.3832557282626,
+      "required_distance_at_minimum_mm": 200.0,
+      "pair": [
+        1,
+        2
+      ],
+      "time_s": 37768.522356
+    }
+  },
+  "shape": {
+    "passed": true,
+    "target_volume_mm3": 31086145.215244643,
+    "deposited_volume_mm3": 31082707.796500675,
+    "intersection_volume_mm3": 31068368.188495554,
+    "underfill_volume_mm3": 17778.77701873523,
+    "overfill_volume_mm3": 14339.623463999906,
+    "coverage": 0.9994281366626193,
+    "underfill_ratio": 0.0005719196412302841,
+    "overfill_ratio": 0.0004612866395852695,
+    "iou": 0.9989673268781263,
+    "failed_layer_count": 0,
+    "evaluated_layer_count": 350,
+    "failed_layer_ratio": 0.0,
+    "target_mesh_volume_mm3": 31085916.270923536,
+    "target_volume_discrepancy_ratio": 7.36488894558544e-06
+  },
+  "failure_reasons": [],
+  "issues": [],
+  "output_directory": "C:\\Users\\lazzyman\\Desktop\\REAL_FINAL_CLEAN\\requested_trajectories\\validation\\case_05"
+}

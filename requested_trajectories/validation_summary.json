@@ -1,0 +1,56 @@
+[
+  {
+    "case": "01",
+    "status": "PASS",
+    "makespan_s": 897.351481,
+    "iou": 0.9923886299255966,
+    "collisions": 0,
+    "validation_wall_s": 6.67,
+    "output": "C:\\Users\\lazzyman\\Desktop\\REAL_FINAL_CLEAN\\requested_trajectories\\validation\\case_01"
+  },
+  {
+    "case": "02",
+    "status": "PASS",
+    "makespan_s": 1404.729373,
+    "iou": 0.9966397338266699,
+    "collisions": 0,
+    "validation_wall_s": 3.93,
+    "output": "C:\\Users\\lazzyman\\Desktop\\REAL_FINAL_CLEAN\\requested_trajectories\\validation\\case_02"
+  },
+  {
+    "case": "03",
+    "status": "PASS",
+    "makespan_s": 1406.98577,
+    "iou": 0.9862940646646446,
+    "collisions": 0,
+    "validation_wall_s": 2.97,
+    "output": "C:\\Users\\lazzyman\\Desktop\\REAL_FINAL_CLEAN\\requested_trajectories\\validation\\case_03"
+  },
+  {
+    "case": "04",
+    "status": "PASS",
+    "makespan_s": 28875.93217,
+    "iou": 0.999615652355838,
+    "collisions": 0,
+    "validation_wall_s": 43.17,
+    "output": "C:\\Users\\lazzyman\\Desktop\\REAL_FINAL_CLEAN\\requested_trajectories\\validation\\case_04"
+  },
+  {
+    "case": "05",
+    "status": "PASS",
+    "makespan_s": 75706.802963,
+    "iou": 0.9989673268781263,
+    "collisions": 0,
+    "validation_wall_s": 240.91,
+    "output": "C:\\Users\\lazzyman\\Desktop\\REAL_FINAL_CLEAN\\requested_trajectories\\validation\\case_05"
+  },
+  {
+    "case": "06",
+    "status": "PASS",
+    "makespan_s": 5251.10134,
+    "iou": 0.9930394556307636,
+    "collisions": 0,
+    "validation_wall_s": 8.64,
+    "output": "C:\\Users\\lazzyman\\Desktop\\REAL_FINAL_CLEAN\\requested_trajectories\\validation\\case_06"
+  }
+]

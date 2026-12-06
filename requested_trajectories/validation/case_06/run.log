@@ -1,0 +1,16 @@
+2026-12-07 05:03:49,221 | INFO | WAAM Validator version 1.0.2
+2026-12-07 05:03:49,277 | INFO | Loading configuration
+2026-12-07 05:03:49,282 | INFO | Loading trajectory
+2026-12-07 05:03:49,295 | INFO | Loaded 1211 trajectory rows
+2026-12-07 05:03:49,298 | INFO | Loaded target: 20 faces, watertight=True
+2026-12-07 05:03:49,298 | INFO | Schedule: makespan=5251.101 s, workload_imbalance=20.256 s (0.386%)
+2026-12-07 05:03:49,298 | INFO | R1 metrics: D=5211.444 s/45443.796 mm/8.720000 mm/s, T=19.400 s/3101.623 mm/159.873773 mm/s, W=0.000 s, xy_reach=1461.835/1500.000 mm (97.456%), violations=0
+2026-12-07 05:03:49,298 | INFO | R2 metrics: D=0.000 s/0.000 mm/0.000000 mm/s, T=6.734 s/1101.007 mm/163.499995 mm/s, W=5244.367 s, xy_reach=500.000/1500.000 mm (33.333%), violations=0
+2026-12-07 05:03:49,300 | INFO | R3 metrics: D=0.000 s/0.000 mm/0.000000 mm/s, T=6.734 s/1101.007 mm/163.499995 mm/s, W=5244.367 s, xy_reach=500.000/1500.000 mm (33.333%), violations=0
+2026-12-07 05:03:51,041 | INFO | Collision scan: 53471 samples, 0 events
+2026-12-07 05:03:51,041 | INFO | Arm Envelope worst case: margin=541.711452 mm, centerline=791.711452 mm, required=250.000000 mm, pair=R1-R2, time=45.718144 s
+2026-12-07 05:03:51,213 | INFO | Built deposited geometry for 51 layers
+2026-12-07 05:03:51,214 | INFO | Evaluating 51 layers (indices 0 to 50)
+2026-12-07 05:03:51,504 | INFO | Shape metrics: coverage=0.993039, underfill=0.006961, overfill=0.000000, IoU=0.993039, failed_layers=0/51, layer_volume=636120.000 mm3, mesh_volume=636120.000 mm3, discrepancy=0.000000
+2026-12-07 05:03:51,504 | INFO | Validation findings: 0 failure reasons, 0 violations, 0 warnings
+2026-12-07 05:03:51,578 | INFO | Validation completed with status PASS
