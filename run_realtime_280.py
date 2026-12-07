@@ -72,6 +72,11 @@ def metrics(path):
     return report_metrics(report, path / "validation" / "layer_metrics.csv")
 
 
+def trajectory_makespan(path):
+    with path.open(newline="", encoding="utf-8") as stream:
+        return max(float(row["time_s"]) for row in csv.DictReader(stream))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--input-dir", type=Path, help="directory containing config.yaml and target.stl")
@@ -131,62 +136,68 @@ def main(argv=None):
         if not (original / "trajectory.csv").exists():
             row.update(status="ORIGINAL_ERROR", stage_status=status)
         else:
-            validation_json = output / f"original_validation_{case}.json"
-            status, wall = stage([sys.executable, "-m", "waam_validator.cli", "run",
-                                  str(original), "--output", str(output / f"original_validation_{case}"),
-                                  "--json"], validation_json, None)
-            row["original_validation_wall_s"] = wall
-            if status != "OK":
-                row.update(status="ORIGINAL_VALIDATION_ERROR", stage_status=status)
+            row["original_makespan_s"] = trajectory_makespan(original / "trajectory.csv")
+            row.update(status="ORIGINAL_FALLBACK", selected=str(original),
+                       fallback_reason="No valid modified result within the time limit")
+            if original_stage_status != "OK":
+                row["fallback_reason"] = f"Original planning {original_stage_status}"
+            elif not args.unlimited and remaining() <= 0:
+                row["fallback_reason"] = f"{MODEL_LIMIT_S:g} s elapsed before postprocessing"
             else:
-                baseline = json.loads(validation_json.read_text(encoding="utf-8-sig"))
-                base_metrics = report_metrics(
-                    baseline, output / f"original_validation_{case}" / "layer_metrics.csv")
-                row["original_makespan_s"] = base_metrics["makespan_s"]
-                if baseline["status"] != "PASS":
-                    row.update(status="ORIGINAL_VALIDATION_FAIL", failure_reasons=baseline["failure_reasons"],
-                               **base_metrics)
-                else:
-                    row.update(status="ORIGINAL_FALLBACK", selected=str(original),
-                               fallback_reason="No valid modified result within the time limit",
-                               **base_metrics)
-                    if original_stage_status != "OK":
-                        row["fallback_reason"] = f"Original planning {original_stage_status}"
-                    elif not args.unlimited and remaining() <= 0:
-                        row["fallback_reason"] = f"{MODEL_LIMIT_S:g} s elapsed before postprocessing"
-                    else:
-                        post_started = time.monotonic()
+                post_started = time.monotonic()
 
-                        def post_remaining():
-                            if args.unlimited:
-                                return max(0.0, POSTPROCESS_LIMIT_S - (time.monotonic() - post_started))
-                            return remaining()
+                def post_remaining():
+                    if args.unlimited:
+                        return max(0.0, POSTPROCESS_LIMIT_S - (time.monotonic() - post_started))
+                    return remaining()
 
-                        status, wall = stage([sys.executable, "-u", "src/replace_long_segments.py",
-                                              str(original), str(replaced)],
-                                             output / f"replacement_{case}.log", post_remaining())
-                        row["replacement_wall_s"] = wall
-                        if status == "OK":
-                            status, wall = stage([sys.executable, "-u", "skip_collision_layers.py",
-                                                  str(original), str(replaced), str(candidates)],
-                                                 output / f"retime_{case}.log", post_remaining())
-                            row["retime_validation_wall_s"] = wall
-                            history_path = candidates / "history.json"
-                            if status == "OK" and history_path.exists():
-                                history = json.loads(history_path.read_text(encoding="utf-8"))
-                                final = history[-1]
-                                if final["status"] == "PASS" and post_remaining() > 0:
-                                    selected = Path(final["output"])
-                                    row.update(status="PASS", selected=str(selected),
-                                               skipped_layers=final["skipped_layers"],
-                                               **metrics(selected))
-                                    row.pop("fallback_reason", None)
-                                else:
-                                    row["fallback_reason"] = "No collision-free result within the time limit"
-                            else:
-                                row["fallback_reason"] = f"Retiming {status}; original restored"
+                status, wall = stage([sys.executable, "-u", "src/replace_long_segments.py",
+                                      str(original), str(replaced)],
+                                     output / f"replacement_{case}.log", post_remaining())
+                row["replacement_wall_s"] = wall
+                if status == "OK":
+                    status, wall = stage([sys.executable, "-u", "skip_collision_layers.py",
+                                          str(original), str(replaced), str(candidates)],
+                                         output / f"retime_{case}.log", post_remaining())
+                    row["retime_validation_wall_s"] = wall
+                    history_path = candidates / "history.json"
+                    if status == "OK" and history_path.exists():
+                        history = json.loads(history_path.read_text(encoding="utf-8"))
+                        final = history[-1]
+                        if final["status"] == "PASS" and post_remaining() > 0:
+                            selected = Path(final["output"])
+                            row.update(status="PASS", selected=str(selected),
+                                       skipped_layers=final["skipped_layers"],
+                                       **metrics(selected))
+                            row.pop("fallback_reason", None)
                         else:
-                            row["fallback_reason"] = f"Replacement {status}; original restored"
+                            row["fallback_reason"] = "No collision-free result within the time limit"
+                    else:
+                        row["fallback_reason"] = f"Retiming {status}; original restored"
+                else:
+                    row["fallback_reason"] = f"Replacement {status}; original restored"
+
+            # Validate the original only when a usable edited candidate was not found.
+            if row["status"] != "PASS":
+                validation_json = output / f"original_validation_{case}.json"
+                status, wall = stage([sys.executable, "-m", "waam_validator.cli", "run",
+                                      str(original), "--output", str(output / f"original_validation_{case}"),
+                                      "--json"], validation_json, None)
+                row["original_validation_wall_s"] = wall
+                if status != "OK":
+                    row.update(status="ORIGINAL_VALIDATION_ERROR", stage_status=status)
+                    row.pop("selected", None)
+                else:
+                    baseline = json.loads(validation_json.read_text(encoding="utf-8-sig"))
+                    base_metrics = report_metrics(
+                        baseline, output / f"original_validation_{case}" / "layer_metrics.csv")
+                    row["original_makespan_s"] = base_metrics["makespan_s"]
+                    if baseline["status"] != "PASS":
+                        row.update(status="ORIGINAL_VALIDATION_FAIL",
+                                   failure_reasons=baseline["failure_reasons"], **base_metrics)
+                        row.pop("selected", None)
+                    else:
+                        row.update(**base_metrics)
         row["total_wall_s"] = round(time.monotonic() - started, 2)
         summary.append(row)
         (output / "comparison.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")

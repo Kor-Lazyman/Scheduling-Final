@@ -34,8 +34,8 @@
 
 1. STL을 2 mm 층으로 자릅니다.
 2. 층별 경로 후보를 여러 스레드로 계산하고, 로봇의 원본 trajectory를 만듭니다. **부채꼴 경계 국소 탐색 단계는 코드에서 제외했습니다.**
-3. 각 층에서 긴 적층 선분부터 10개씩 골라 `D→T` 치환을 시도하고 형상 IoU를 확인합니다.
-4. 이동 속도로 시각을 다시 계산합니다. 충돌이 일어난 층의 치환은 취소하고 재검증합니다.
-5. Validator 통과 결과를 선택합니다. 시간 제한이나 검증 실패 시 검증된 원본 trajectory로 회귀합니다.
+3. 각 층의 적층 선분을 일단 모두 `D→T`로 치환한 것으로 가정하고, 긴 선분부터 필요한 만큼 복원합니다. 10개 단위로 범위를 좁힌 뒤 개별 선분까지 확인해 층별·전체 형상 기준을 맞춥니다. 이 단계에서는 Validator를 실행하지 않습니다.
+4. 남은 치환의 이동 속도로 시각을 다시 계산한 뒤 Validator로 검증합니다. 충돌이 일어난 층의 치환은 취소하고 재검증합니다.
+5. Validator 통과 결과를 선택합니다. 시간 제한이나 검증 실패 시 원본 trajectory를 검증해 회귀합니다.
 
 원본 경로 생성 코드는 [hosukim03/waam-icpbl](https://github.com/hosukim03/waam-icpbl)의 `a0e5371f9daef9ba3fafcd751cbdcf48bd1c3468`을 바탕으로 수정했습니다. 형상 검증기는 [Ha-An/WAAM_Validator](https://github.com/Ha-An/WAAM_Validator)이며, 포함된 검증기 라이선스는 `WAAM_Validator/LICENSE`를 따릅니다.
